@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>李俊 · 个人主页</title>
+    <!-- 使用 Google Font 提升字体质感 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+    <!-- Font Awesome 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ---------- 全局重置 & 基础 ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            color: #0b1a2e;
+            line-height: 1.5;
+        }
+
+        /* ---------- 主卡片 ---------- */
+        .card {
+            max-width: 680px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 2.5rem;
+            padding: 3rem 2.8rem 2.8rem;
+            box-shadow: 0 20px 60px rgba(0, 20, 40, 0.08), 0 8px 24px rgba(0, 0, 0, 0.02);
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(2px);
+        }
+
+        /* ---------- 头像 / 首字母 ---------- */
+        .avatar {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 88px;
+            height: 88px;
+            background: linear-gradient(145deg, #1a2e4a, #0f1e30);
+            color: #fff;
+            font-size: 2.6rem;
+            font-weight: 600;
+            border-radius: 50%;
+            margin-bottom: 1.4rem;
+            letter-spacing: 0.02em;
+            box-shadow: 0 8px 20px rgba(15, 30, 48, 0.15);
+            user-select: none;
+        }
+
+        /* ---------- 姓名 ---------- */
+        .name {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #0b1a2e;
+            margin-bottom: 0.2rem;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.3rem 0.6rem;
+        }
+
+        .name .badge {
+            font-size: 0.7rem;
+            font-weight: 500;
+            background: #eef3f9;
+            color: #1f3a5f;
+            padding: 0.2rem 0.9rem;
+            border-radius: 40px;
+            letter-spacing: 0.01em;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        /* ---------- 标语 ---------- */
+        .tagline {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #4a617c;
+            margin-top: 0.1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.6rem;
+            border-bottom: 1px solid #eef2f7;
+            letter-spacing: 0.01em;
+        }
+
+        /* ---------- 信息列表 ---------- */
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            margin-bottom: 2.4rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.6rem 1rem 0.6rem 0.8rem;
+            border-radius: 1.2rem;
+            background: #f9fbfd;
+            transition: background 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .info-item:hover {
+            background: #f2f6fc;
+            border-color: #e6edf6;
+        }
+
+        .info-item .icon {
+            width: 2.6rem;
+            height: 2.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eef3f9;
+            border-radius: 50%;
+            color: #1f3a5f;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            transition: background 0.2s;
+        }
+
+        .info-item:hover .icon {
+            background: #dce6f2;
+        }
+
+        .info-item .content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.05rem;
+            overflow: hidden;
+        }
+
+        .info-item .label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #6b85a2;
+        }
+
+        .info-item .value {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #0b1a2e;
+            word-break: break-all;
+        }
+
+        .info-item .value a {
+            color: #0b1a2e;
+            text-decoration: none;
+            border-bottom: 1.5px dotted rgba(27, 55, 96, 0.2);
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .info-item .value a:hover {
+            border-bottom-color: #1f3a5f;
+            color: #0f2742;
+        }
+
+        /* ---------- 操作按钮 ---------- */
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 0.2rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.6rem;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+            cursor: pointer;
+            background: #f0f4fa;
+            color: #1f3a5f;
+            border-color: #e2eaf3;
+            flex: 1 1 auto;
+            min-width: 120px;
+        }
+
+        .btn-primary {
+            background: #0b1a2e;
+            color: #ffffff;
+            border-color: #0b1a2e;
+            box-shadow: 0 4px 12px rgba(11, 26, 46, 0.12);
+        }
+
+        .btn-primary:hover {
+            background: #142f4a;
+            border-color: #142f4a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(11, 26, 46, 0.18);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border-color: #d0dceb;
+            color: #1f3a5f;
+        }
+
+        .btn-outline:hover {
+            background: #f2f6fc;
+            border-color: #b6c8dd;
+            transform: translateY(-2px);
+        }
+
+        .btn i {
+            font-size: 0.9rem;
+        }
+
+        /* ---------- 页脚 ---------- */
+        .footer {
+            margin-top: 2.8rem;
+            padding-top: 1.6rem;
+            border-top: 1px solid #eef2f7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            font-size: 0.8rem;
+            color: #6b85a2;
+        }
+
+        .footer .social {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .footer .social a {
+            color: #6b85a2;
+            font-size: 1.1rem;
+            transition: color 0.2s, transform 0.2s;
+            display: inline-block;
+        }
+
+        .footer .social a:hover {
+            color: #0b1a2e;
+            transform: translateY(-2px);
+        }
+
+        .footer .copy {
+            letter-spacing: 0.01em;
+        }
+
+        /* ---------- 响应式 ---------- */
+        @media (max-width: 520px) {
+            .card {
+                padding: 2rem 1.5rem 1.8rem;
+                border-radius: 2rem;
+            }
+            .avatar {
+                width: 72px;
+                height: 72px;
+                font-size: 2.2rem;
+            }
+            .name {
+                font-size: 1.8rem;
+            }
+            .info-item {
+                padding: 0.5rem 0.6rem 0.5rem 0.6rem;
+                gap: 0.7rem;
+            }
+            .info-item .icon {
+                width: 2.2rem;
+                height: 2.2rem;
+                font-size: 0.9rem;
+            }
+            .info-item .value {
+                font-size: 0.95rem;
+            }
+            .actions {
+                flex-direction: column;
+            }
+            .btn {
+                flex: 1;
+                justify-content: center;
+            }
+            .footer {
+                flex-direction: column-reverse;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .card {
+                padding: 1.5rem 1rem 1.4rem;
+            }
+            .name {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* ---------- 小工具：选中文字颜色 ---------- */
+        ::selection {
+            background: #d0dceb;
+            color: #0b1a2e;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" role="main">
+
+        <!-- 头像 / 首字母 -->
+        <div class="avatar" aria-hidden="true">Lee</div>
+
+        <!-- 姓名 + 状态 -->
+        <div class="name">
+            李俊
+            <span class="badge"><i class="fas fa-circle" style="color: #2e9b5c; font-size: 0.45rem; margin-right: 0.3rem; vertical-align: middle;"></i> 在线</span>
+        </div>
+
+        <!-- 简短标语 -->
+        <div class="tagline">
+            <i class="fas fa-code" style="color: #4a617c; margin-right: 0.4rem; opacity: 0.7;"></i>
+            开放世界 · 标签分布学习 · 增量学习
+        </div>
+
+        <!-- 联系方式列表 -->
+        <div class="info-list">
+
+            <!-- 电话 -->
+            <div class="info-item">
+                <div class="icon" aria-hidden="true">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <div class="content">
+                    <span class="label">电话</span>
+                    <span class="value">
+                        <a href="tel:+8618805163167" aria-label="拨打电话 18805163167">188 0516 3167</a>
+                    </span>
+                </div>
+            </div>
+
+            <!-- 邮箱 -->
+            <div class="info-item">
+                <div class="icon" aria-hidden="true">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="content">
+                    <span class="label">邮箱</span>
+                    <span class="value">
+                        <a href="mailto:252202015@njnu.edu.cn" aria-label="发送邮件至 252202015@njnu.edu.cn">
+                            252202015@njnu.edu.cn
+                        </a>
+                    </span>
+                </div>
+            </div>
+
+            <!-- 可选：学校 / 位置 (增加一点个人色彩) -->
+            <div class="info-item">
+                <div class="icon" aria-hidden="true">
+                    <i class="fas fa-map-pin"></i>
+                </div>
+                <div class="content">
+                    <span class="label">位置</span>
+                    <span class="value">南京 · 南京师范大学</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 操作按钮 -->
+        <div class="actions">
+            <a href="mailto:252202015@njnu.edu.cn" class="btn btn-primary">
+                <i class="fas fa-paper-plane"></i> 发送邮件
+            </a>
+            <a href="tel:+8618805163167" class="btn btn-outline">
+                <i class="fas fa-phone"></i> 致电
+            </a>
+        </div>
+
+        <!-- 页脚：社交 & 版权 -->
+        <div class="footer">
+            <span class="copy">
+                <i class="far fa-copyright" style="margin-right: 0.2rem;"></i> 2025 李俊
+            </span>
+            <div class="social">
+                <!-- GitHub (必备) -->
+                <a href="#" aria-label="GitHub" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <!-- 可选社交，可以替换或删除 -->
+                <a href="#" aria-label="Twitter / X" title="Twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" aria-label="LinkedIn" title="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
